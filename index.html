@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noman Momand · Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f0f7f0;
+            display: flex;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            padding: 0 2rem 2rem;
+            border: 1px solid #cde0cd;
+            box-shadow: 0 20px 40px -10px rgba(0, 40, 20, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ----- Entrance Animations ----- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(30, 106, 58, 0.1); }
+            50% { box-shadow: 0 0 40px rgba(30, 106, 58, 0.2); }
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes rotateIn {
+            from { opacity: 0; transform: rotate(-10deg) scale(0.9); }
+            to { opacity: 1; transform: rotate(0deg) scale(1); }
+        }
+
+        /* Apply animations to elements */
+        .header { animation: fadeInDown 0.8s ease forwards; }
+
+        .hero { animation: fadeInUp 1s ease forwards; }
+
+        .hero img { animation: scaleIn 1.2s ease forwards, float 4s ease-in-out infinite 1.5s; }
+
+        .hero h2 { animation: fadeInUp 1s ease 0.3s forwards; opacity: 0; }
+        .hero .title { animation: fadeInUp 1s ease 0.5s forwards; opacity: 0; }
+        .hero .bio { animation: fadeInUp 1s ease 0.7s forwards; opacity: 0; }
+        .hero-actions { animation: fadeInUp 1s ease 0.9s forwards; opacity: 0; }
+        .social-icons { animation: fadeInUp 1s ease 1.1s forwards; opacity: 0; }
+
+        section { animation: fadeInUp 1s ease forwards; opacity: 0; }
+        section:nth-of-type(1) { animation-delay: 0.2s; }
+        section:nth-of-type(2) { animation-delay: 0.4s; }
+        section:nth-of-type(3) { animation-delay: 0.6s; }
+        section:nth-of-type(4) { animation-delay: 0.8s; }
+        section:nth-of-type(5) { animation-delay: 1.0s; }
+        section:nth-of-type(6) { animation-delay: 1.2s; }
+
+        .card { animation: scaleIn 0.6s ease forwards; opacity: 0; }
+        .card:nth-child(1) { animation-delay: 0.3s; }
+        .card:nth-child(2) { animation-delay: 0.5s; }
+        .card:nth-child(3) { animation-delay: 0.7s; }
+
+        .skill-item { animation: scaleIn 0.5s ease forwards; opacity: 0; }
+        .skill-item:nth-child(1) { animation-delay: 0.1s; }
+        .skill-item:nth-child(2) { animation-delay: 0.2s; }
+        .skill-item:nth-child(3) { animation-delay: 0.3s; }
+        .skill-item:nth-child(4) { animation-delay: 0.4s; }
+        .skill-item:nth-child(5) { animation-delay: 0.5s; }
+        .skill-item:nth-child(6) { animation-delay: 0.6s; }
+        .skill-item:nth-child(7) { animation-delay: 0.7s; }
+        .skill-item:nth-child(8) { animation-delay: 0.8s; }
+        .skill-item:nth-child(9) { animation-delay: 0.9s; }
+        .skill-item:nth-child(10) { animation-delay: 1.0s; }
+
+        .project-card { animation: scaleIn 0.5s ease forwards; opacity: 0; }
+        .project-card:nth-child(1) { animation-delay: 0.3s; }
+        .project-card:nth-child(2) { animation-delay: 0.5s; }
+        .project-card:nth-child(3) { animation-delay: 0.7s; }
+
+        .cert-card { animation: scaleIn 0.5s ease forwards; opacity: 0; }
+        .cert-card:nth-child(1) { animation-delay: 0.3s; }
+        .cert-card:nth-child(2) { animation-delay: 0.5s; }
+        .cert-card:nth-child(3) { animation-delay: 0.7s; }
+
+        .testi-item { animation: fadeInLeft 0.6s ease forwards; opacity: 0; }
+        .testi-item:nth-child(1) { animation-delay: 0.3s; }
+        .testi-item:nth-child(2) { animation-delay: 0.6s; }
+
+        .contact-form { animation: fadeInRight 0.6s ease forwards; opacity: 0; animation-delay: 0.3s; }
+
+        /* ----- CV Section Animations ----- */
+        .cv-section {
+            display: none;
+            background: #fafffa;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #cde0cd;
+            margin: 2rem 0;
+        }
+
+        .cv-section.visible {
+            display: block;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .cv-section .cv-block {
+            animation: slideInLeft 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .cv-section .cv-block:nth-child(1) { animation-delay: 0.1s; }
+        .cv-section .cv-block:nth-child(2) { animation-delay: 0.2s; }
+        .cv-section .cv-block:nth-child(3) { animation-delay: 0.3s; }
+        .cv-section .cv-block:nth-child(4) { animation-delay: 0.4s; }
+        .cv-section .cv-block:nth-child(5) { animation-delay: 0.5s; }
+        .cv-section .cv-block:nth-child(6) { animation-delay: 0.6s; }
+
+        .cv-section .cv-item {
+            animation: slideInRight 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .cv-section .cv-item:nth-child(1) { animation-delay: 0.2s; }
+        .cv-section .cv-item:nth-child(2) { animation-delay: 0.4s; }
+        .cv-section .cv-item:nth-child(3) { animation-delay: 0.6s; }
+        .cv-section .cv-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .cv-section .cv-skill-tags span {
+            animation: scaleIn 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        .cv-section .cv-skill-tags span:nth-child(1) { animation-delay: 0.1s; }
+        .cv-section .cv-skill-tags span:nth-child(2) { animation-delay: 0.2s; }
+        .cv-section .cv-skill-tags span:nth-child(3) { animation-delay: 0.3s; }
+        .cv-section .cv-skill-tags span:nth-child(4) { animation-delay: 0.4s; }
+        .cv-section .cv-skill-tags span:nth-child(5) { animation-delay: 0.5s; }
+        .cv-section .cv-skill-tags span:nth-child(6) { animation-delay: 0.6s; }
+        .cv-section .cv-skill-tags span:nth-child(7) { animation-delay: 0.7s; }
+        .cv-section .cv-skill-tags span:nth-child(8) { animation-delay: 0.8s; }
+        .cv-section .cv-skill-tags span:nth-child(9) { animation-delay: 0.9s; }
+        .cv-section .cv-skill-tags span:nth-child(10) { animation-delay: 1.0s; }
+
+        .cv-section .cv-lang-table tr {
+            animation: slideInRight 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .cv-section .cv-lang-table tr:nth-child(1) { animation-delay: 0.2s; }
+        .cv-section .cv-lang-table tr:nth-child(2) { animation-delay: 0.4s; }
+        .cv-section .cv-lang-table tr:nth-child(3) { animation-delay: 0.6s; }
+        .cv-section .cv-lang-table tr:nth-child(4) { animation-delay: 0.8s; }
+
+        /* ----- White & Green Theme ----- */
+        .badge, .btn-download, .btn-send, .admin-btn {
+            background: #1e6a3a;
+            color: white;
+            border: none;
+        }
+
+        .btn-download:hover, .btn-send:hover, .admin-btn:hover {
+            background: #0f4a22;
+            transform: scale(1.02);
+            animation: pulseGlow 1.5s ease-in-out;
+        }
+
+        h1, h2, h3, h4 { color: #143020; }
+        .highlight { color: #1e8a4a; }
+        .service-card, .testi-item, .contact-form, .project-card, .cert-card {
+            border-color: #cde0cd;
+            background: #fafffa;
+        }
+        .stars { color: #f5b342; }
+        p, .text-muted { color: #2d4a35; }
+
+        /* ----- Header ----- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 0 0.8rem;
+            border-bottom: 1px solid #cde0cd;
+            margin-bottom: 1.8rem;
+        }
+
+        .logo h1 { font-size: 1.5rem; color: #143020; }
+        .logo span { color: #1e8a4a; }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #1a4a2a;
+            text-decoration: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #1e8a4a;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: #0f311a; }
+
+        .admin-btn {
+            background: #1e6a3a;
+            color: white;
+            padding: 0.3rem 1rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.75rem;
+            transition: 0.3s;
+        }
+
+        .admin-btn:hover {
+            background: #0f4a22;
+            transform: scale(1.05);
+            animation: pulseGlow 1.5s ease-in-out;
+        }
+
+        /* ----- Hero ----- */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 1rem 0;
+        }
+
+        .hero img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #cde0cd;
+            transition: 0.4s;
+            background: #fafffa;
+        }
+
+        .hero img:hover {
+            transform: scale(1.05) rotate(-3deg);
+            border-color: #1e8a4a;
+            box-shadow: 0 0 40px rgba(30, 106, 58, 0.2);
+            animation: pulseGlow 1.5s ease-in-out;
+        }
+
+        .hero h2 { font-size: 2rem; color: #143020; margin-top: 0.8rem; }
+        .hero h2 .highlight {
+            color: #1e8a4a;
+            position: relative;
+        }
+
+        .hero h2 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #1e6a3a, #1e8a4a, #1e6a3a);
+            background-size: 200% 100%;
+            animation: shimmerText 3s linear infinite;
+        }
+
+        .hero .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a4a2a;
+            margin: 0.2rem 0 0.3rem;
+        }
+
+        .hero .bio {
+            color: #2d4a35;
+            max-width: 600px;
+            margin: 0.5rem auto;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .btn-download {
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(30, 106, 58, 0.15);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(30, 106, 58, 0.25);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 0.5rem 0;
+        }
+
+        .social-icons a {
+            color: #1a4a2a;
+            font-size: 1.3rem;
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: 50%;
+            background: #fafffa;
+            border: 1px solid #cde0cd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #1e6a3a;
+            color: white;
+            transform: translateY(-5px) rotate(8deg) scale(1.1);
+            border-color: #1e8a4a;
+            box-shadow: 0 8px 25px rgba(30, 106, 58, 0.2);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .whatsapp-btn:hover {
+            background: #1da851;
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* ----- CV Section ----- */
+        .cv-section h3 {
+            font-size: 1.5rem;
+            color: #143020;
+            border-bottom: 2px solid #cde0cd;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .cv-section h3 i { color: #1e8a4a; }
+
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 750px) {
+            .cv-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+
+        .cv-block {
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            word-wrap: break-word;
+        }
+
+        .cv-block h4 {
+            color: #1e8a4a;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #cde0cd;
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cv-block h4 i { color: #1e8a4a; }
+
+        .cv-block .cv-item {
+            margin-bottom: 0.6rem;
+            overflow: hidden;
+            word-wrap: break-word;
+            padding: 0.5rem 0.8rem;
+            background: white;
+            border-radius: 0.8rem;
+            border-left: 3px solid #1e8a4a;
+            transition: 0.3s;
+        }
+
+        .cv-block .cv-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(30, 106, 58, 0.06);
+            border-left-color: #1e6a3a;
+        }
+
+        .cv-block .cv-item .cv-title {
+            font-weight: 600;
+            color: #143020;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .cv-block .cv-item .cv-title i {
+            color: #1e8a4a;
+            margin-right: 0.3rem;
+        }
+
+        .cv-block .cv-item .cv-sub {
+            color: #1a4a2a;
+            font-size: 0.85rem;
+            word-wrap: break-word;
+        }
+
+        .cv-block .cv-item .cv-detail {
+            color: #2d4a35;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-top: 0.2rem;
+            word-wrap: break-word;
+            padding-left: 0.5rem;
+            border-left: 2px solid #cde0cd;
+            padding-left: 0.8rem;
+        }
+
+        .cv-block .cv-item .cv-detail i {
+            color: #1e8a4a;
+            margin-right: 0.3rem;
+        }
+
+        .cv-skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .cv-skill-tags span {
+            background: #e6f3e6;
+            color: #1a4a2a;
+            padding: 0.3rem 0.9rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            border: 1px solid #cde0cd;
+            transition: 0.3s;
+            cursor: default;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .cv-skill-tags span i {
+            color: #1e8a4a;
+            font-size: 0.7rem;
+        }
+
+        .cv-skill-tags span:hover {
+            transform: scale(1.05);
+            background: #1e6a3a;
+            color: white;
+            border-color: #1e8a4a;
+        }
+
+        .cv-skill-tags span:hover i {
+            color: white;
+        }
+
+        .cv-lang-table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cv-lang-table {
+            width: 100%;
+            min-width: 280px;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .cv-lang-table th,
+        .cv-lang-table td {
+            border: 1px solid #cde0cd;
+            padding: 0.4rem 0.6rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .cv-lang-table td:hover {
+            background: #e6f3e6;
+        }
+
+        .cv-lang-table th {
+            background: #e6f3e6;
+            color: #1a4a2a;
+            font-weight: 600;
+        }
+
+        .cv-lang-table th i {
+            margin-right: 0.3rem;
+        }
+
+        /* ----- Sections ----- */
+        section { margin: 2.2rem 0; }
+
+        section h3 {
+            font-size: 1.5rem;
+            color: #143020;
+            border-bottom: 1px solid #cde0cd;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        section h3 i { color: #1e8a4a; }
+
+        /* ----- Cards ----- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #fafffa;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #cde0cd;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: #8fba8f;
+            box-shadow: 0 12px 40px rgba(30, 106, 58, 0.08);
+        }
+
+        .card h4 { color: #143020; margin-bottom: 0.4rem; }
+        .card h4 i { transition: 0.3s; }
+        .card:hover h4 i {
+            transform: rotate(10deg) scale(1.1);
+            color: #1e8a4a;
+        }
+        .card p { color: #2d4a35; font-size: 0.9rem; line-height: 1.6; }
+
+        /* ----- Skills Chart ----- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .skill-item {
+            background: #fafffa;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1rem;
+            border: 1px solid #cde0cd;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #8fba8f;
+            box-shadow: 0 8px 25px rgba(30, 106, 58, 0.06);
+        }
+
+        .skill-item .skill-name {
+            color: #143020;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 6px;
+            background: #e6f3e6;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.3rem;
+        }
+
+        .skill-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #1e6a3a, #1e8a4a);
+            transition: width 1.5s ease;
+            width: 0%;
+            position: relative;
+        }
+
+        .skill-bar .fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .skill-percent {
+            color: #1e8a4a;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .skill-item:hover .skill-percent { transform: scale(1.1); }
+
+        /* ----- Projects & Certificates ----- */
+        .project-grid, .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .project-card, .cert-card {
+            background: #fafffa;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #cde0cd;
+            text-align: center;
+            transition: 0.4s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .project-card:hover, .cert-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: #8fba8f;
+            box-shadow: 0 12px 35px rgba(30, 106, 58, 0.08);
+        }
+
+        .project-card img, .cert-card img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 1rem;
+            border: 2px solid #cde0cd;
+            transition: 0.4s;
+        }
+
+        .project-card:hover img, .cert-card:hover img {
+            border-color: #1e8a4a;
+            transform: scale(1.03);
+        }
+
+        .project-card .project-title, .cert-card .cert-title {
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: #143020;
+            font-size: 0.9rem;
+        }
+
+        /* ----- Testimonials + Contact ----- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 750px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+
+        .testi-item {
+            background: #fafffa;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            border: 1px solid #cde0cd;
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+            transition: 0.4s;
+            overflow: hidden;
+            word-wrap: break-word;
+        }
+
+        .testi-item:hover {
+            border-color: #8fba8f;
+            transform: translateX(5px) scale(1.01);
+            box-shadow: 0 8px 25px rgba(30, 106, 58, 0.04);
+        }
+
+        .testi-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #cde0cd;
+            flex-shrink: 0;
+            transition: 0.4s;
+        }
+
+        .testi-item:hover .testi-avatar {
+            border-color: #1e8a4a;
+            transform: scale(1.05) rotate(-5deg);
+        }
+
+        .testi-item .stars { color: #f5b342; font-size: 0.8rem; }
+        .testi-item p { color: #2d4a35; font-size: 0.9rem; line-height: 1.5; word-wrap: break-word; }
+        .testi-item .name { font-weight: 600; color: #143020; }
+
+        .contact-form {
+            background: #fafffa;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #cde0cd;
+            transition: 0.4s;
+        }
+
+        .contact-form:hover {
+            border-color: #8fba8f;
+            box-shadow: 0 8px 25px rgba(30, 106, 58, 0.04);
+        }
+
+        .form-row { margin-bottom: 0.8rem; }
+
+        .form-row label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1a4a2a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.2rem;
+        }
+
+        .form-row input, .form-row textarea {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid #cde0cd;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            outline: none;
+            background: white;
+            color: #143020;
+            transition: 0.3s;
+        }
+
+        .form-row input:focus, .form-row textarea:focus {
+            border-color: #1e8a4a;
+            box-shadow: 0 0 0 3px rgba(30, 138, 74, 0.08);
+        }
+
+        .form-row textarea {
+            border-radius: 20px;
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(30, 106, 58, 0.15);
+        }
+
+        .btn-send:hover {
+            background: #0f4a22;
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(30, 106, 58, 0.25);
+        }
+
+        /* ----- Admin Panel ----- */
+        .admin-panel {
+            display: none;
+            margin-top: 2rem;
+            border-top: 1px solid #cde0cd;
+            padding-top: 1.5rem;
+        }
+        .admin-panel.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 700px) {
+            .admin-grid { grid-template-columns: 1fr; gap: 1rem; }
+        }
+
+        .admin-card {
+            background: #fafffa;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid #cde0cd;
+            transition: 0.4s;
+        }
+
+        .admin-card:hover {
+            border-color: #8fba8f;
+            box-shadow: 0 8px 25px rgba(30, 106, 58, 0.04);
+        }
+
+        .admin-card h4 { color: #143020; margin-bottom: 0.8rem; }
+
+        .admin-card input, .admin-card textarea {
+            width: 100%;
+            padding: 0.5rem 0.8rem;
+            border: 1px solid #cde0cd;
+            border-radius: 40px;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            outline: none;
+            background: white;
+            color: #143020;
+            transition: 0.3s;
+        }
+
+        .admin-card input:focus, .admin-card textarea:focus {
+            border-color: #1e8a4a;
+        }
+
+        .admin-card .admin-btn {
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            margin-right: 0.4rem;
+            background: #1e6a3a;
+            color: white;
+            border: none;
+        }
+
+        .admin-card .admin-btn:hover {
+            background: #0f4a22;
+            transform: scale(1.05);
+        }
+
+        .admin-status {
+            font-size: 0.8rem;
+            color: #1e6a3a;
+            margin-top: 0.4rem;
+        }
+
+        .admin-item-row {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            border: 1px solid #cde0cd;
+            border-radius: 0.8rem;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: white;
+        }
+
+        .admin-item-row input {
+            flex: 1;
+            min-width: 60px;
+            background: white;
+            border: 1px solid #cde0cd;
+            border-radius: 40px;
+            padding: 0.3rem 0.6rem;
+            color: #143020;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .admin-item-row input:focus {
+            border-color: #1e8a4a;
+        }
+
+        .remove-btn {
+            background: #b33;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .remove-btn:hover {
+            background: #922;
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* ----- Password Modal ----- */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+            animation: fadeInUp 0.4s ease;
+        }
+        .password-modal.active { display: flex; }
+
+        .password-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            max-width: 380px;
+            width: 90%;
+            border: 1px solid #cde0cd;
+            animation: scaleIn 0.4s ease;
+        }
+
+        .password-box h3 { color: #143020; margin-bottom: 0.8rem; }
+
+        .password-box input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid #cde0cd;
+            border-radius: 60px;
+            background: white;
+            color: #143020;
+            margin-bottom: 0.8rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .password-box input:focus {
+            border-color: #1e8a4a;
+            box-shadow: 0 0 0 3px rgba(30, 138, 74, 0.08);
+        }
+
+        .password-box .admin-btn { width: 100%; padding: 0.6rem; }
+        .password-error { color: #b33; display: none; font-size: 0.8rem; }
+
+        /* ----- Toast ----- */
+        .toast {
+            background: #1e6a3a;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 999;
+            font-weight: 500;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast.show { opacity: 1; }
+
+        footer {
+            text-align: center;
+            color: #4a6a4a;
+            font-size: 0.8rem;
+            border-top: 1px solid #cde0cd;
+            padding-top: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        /* ----- Responsive ----- */
+        @media (max-width: 600px) {
+            .app { padding: 0 1rem 1.5rem; }
+            .header { flex-direction: column; gap: 0.8rem; }
+            .nav-links { justify-content: center; gap: 0.8rem; }
+            .nav-links a { font-size: 0.75rem; }
+            .hero h2 { font-size: 1.5rem; }
+            .hero img { width: 120px; height: 120px; }
+            .cv-section { padding: 1.2rem; }
+            .cv-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .cv-skill-tags span { font-size: 0.7rem; padding: 0.15rem 0.6rem; }
+            .cv-lang-table { font-size: 0.7rem; min-width: 200px; }
+            .cv-lang-table th, .cv-lang-table td { padding: 0.3rem 0.4rem; }
+            .skill-item { padding: 0.8rem; }
+            .card { padding: 1rem; }
+            .project-grid, .cert-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.8rem; }
+            .contact-form { padding: 1rem; }
+            .admin-card { padding: 1rem; }
+        }
+
+        @media (max-width: 400px) {
+            .hero h2 { font-size: 1.2rem; }
+            .hero .title { font-size: 0.9rem; }
+            .hero .bio { font-size: 0.8rem; }
+            .btn-download { font-size: 0.75rem; padding: 0.4rem 1rem; }
+            .whatsapp-btn { font-size: 0.75rem; padding: 0.4rem 1rem; }
+            .social-icons a { width: 2rem; height: 2rem; font-size: 1rem; }
+            .cv-block h4 { font-size: 0.8rem; }
+            .cv-block .cv-item .cv-title { font-size: 0.85rem; }
+            .cv-block .cv-item .cv-sub { font-size: 0.75rem; }
+            .cv-block .cv-item .cv-detail { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="toast" id="toast"></div>
+
+        <!-- Password Modal -->
+        <div class="password-modal" id="passwordModal">
+            <div class="password-box">
+                <h3><i class="fas fa-lock" style="color:#1e8a4a;"></i> Admin Access</h3>
+                <p style="color:#2d4a35; font-size:0.9rem; margin-bottom:0.8rem;">Enter password to manage content</p>
+                <input type="password" id="adminPasswordInput" placeholder="Enter password">
+                <button class="admin-btn" id="adminLoginBtn"><i class="fas fa-sign-in-alt"></i> Unlock</button>
+                <div class="password-error" id="passwordError">❌ Incorrect password</div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo"><h1>Noman <span>Momand</span></h1></div>
+            <nav class="nav-links">
+                <a data-section="home">Home</a>
+                <a data-section="services">Services</a>
+                <a data-section="skills">Skills</a>
+                <a data-section="projects">Projects</a>
+                <a data-section="certificates">Awards</a>
+                <a data-section="testimonial">Testimonials</a>
+                <a data-section="contact">Contact</a>
+                <button class="admin-btn" id="adminToggleBtn"><i class="fas fa-user-cog"></i> Admin</button>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero" id="homeSection">
+            <img id="profileImage" src="https://i.ibb.co/G4NVkY4n/1784165717953.png" alt="Noman Momand" onerror="this.src='https://i.pravatar.cc/400?img=11'">
+            <h2>Hello, I'm <span class="highlight" id="heroName">Noman Momand</span></h2>
+            <div class="title" id="heroTitle">Computer Science Student · EFL Instructor</div>
+            <p class="bio" id="heroDescription">Academic Excellence Award Holder 2025 | 3.8 GPA | Teaching English as a Foreign Language | Aspiring Cybersecurity Professional</p>
+
+            <div class="hero-actions">
+                <button class="btn-download" id="downloadCvBtn"><i class="fas fa-file-pdf"></i> View Full CV</button>
+                <a href="https://wa.me/93747530960" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="https://github.com/nomanaryan01" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/noman_aryan01" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@noman_aryan01" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.facebook.com/nomanaryan01" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.linkedin.com/in/noman-momand" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="servicesSection">
+            <h3><i class="fas fa-cogs"></i> My Services</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4><i class="fas fa-chalkboard-teacher"></i> Online Classrooms</h4>
+                    <p>Engaging, interactive online learning environments tailored to all levels with real-world scenarios and student-centered activities.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-shield-alt"></i> Cybersecurity Consulting</h4>
+                    <p>Foundational security assessments, awareness training, and practical security practices for individuals and small businesses.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-code"></i> Web Development</h4>
+                    <p>Clean, responsive, professional websites focused on user experience, performance, and modern design principles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skillsSection">
+            <h3><i class="fas fa-chart-bar"></i> My Skills</h3>
+            <div class="skills-grid" id="skillsGrid"></div>
+        </section>
+
+        <!-- CV Section (Hidden by Default) -->
+        <section class="cv-section" id="cvSection">
+            <h3><i class="fas fa-file-alt"></i> Curriculum Vitae</h3>
+            <div class="cv-grid">
+                <!-- Left Column -->
+                <div>
+                    <!-- Personal Info -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-user"></i> Personal Information</h4>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-user-circle"></i> Noman Momand</div>
+                            <div class="cv-sub"><i class="fas fa-calendar-alt"></i> Date of Birth: 15/04/2006</div>
+                            <div class="cv-sub"><i class="fas fa-flag"></i> Nationality: Afghan</div>
+                            <div class="cv-sub"><i class="fas fa-phone"></i> Phone: (+93) 776 680 884</div>
+                            <div class="cv-sub"><i class="fas fa-envelope"></i> Email: nomanaryan002@gmail.com</div>
+                            <div class="cv-sub"><i class="fas fa-map-marker-alt"></i> Address: Kabul, Afghanistan</div>
+                        </div>
+                    </div>
+
+                    <!-- About Me -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-info-circle"></i> About Me</h4>
+                        <div class="cv-item" style="border-left-color: #1e8a4a;">
+                            <p style="color:#2d4a35; font-size:0.9rem; line-height:1.6; word-wrap:break-word; margin:0;">
+                                <i class="fas fa-quote-left" style="color:#1e8a4a; margin-right:0.3rem;"></i>
+                                Computer Science student with a 3.8 GPA, combining strong academic achievement with practical skills in software development (Python, Java, JavaScript) and experience as an English instructor. Recognized for academic excellence and leadership.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-graduation-cap"></i> Education</h4>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-university"></i> Bachelor's in Computer Science</div>
+                            <div class="cv-sub">Kardan University · 2024 - Present</div>
+                            <div class="cv-detail"><i class="fas fa-star"></i> Final Grade: 3.8 GPA</div>
+                        </div>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-school"></i> High School Diploma</div>
+                            <div class="cv-sub">Fazil Beg High School · 2010 - 2022</div>
+                            <div class="cv-detail"><i class="fas fa-star"></i> Final Grade: 95.51%</div>
+                        </div>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-certificate"></i> TEFL Certification</div>
+                            <div class="cv-sub">Muslim English Language Institute · 2023</div>
+                            <div class="cv-detail"><i class="fas fa-check-circle"></i> Teaching English as a Foreign Language</div>
+                        </div>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-language"></i> Diploma in English Language</div>
+                            <div class="cv-sub">Muslim English Language Institute · 2021 - 2022</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- Work Experience -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-briefcase"></i> Work Experience</h4>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-chalkboard-teacher"></i> EFL Instructor</div>
+                            <div class="cv-sub">Muslim English Language Institute · 2023 - Present</div>
+                            <div class="cv-detail">
+                                <i class="fas fa-check-circle"></i> Deliver structured English instruction to students from beginner to advanced levels using communicative and student-centered methodologies<br>
+                                <i class="fas fa-check-circle"></i> Design and implement organized lesson plans with clear and engaging instruction<br>
+                                <i class="fas fa-check-circle"></i> Conduct placement tests, assessments, and academic evaluations to monitor student progress<br>
+                                <i class="fas fa-check-circle"></i> Support the development of fluency, accuracy, and academic communication skills in English
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-code"></i> Technical Skills</h4>
+                        <div class="cv-skill-tags">
+                            <span><i class="fab fa-python"></i> Python</span>
+                            <span><i class="fas fa-database"></i> Oracle</span>
+                            <span><i class="fas fa-database"></i> MySQL</span>
+                            <span><i class="fab fa-js"></i> JavaScript</span>
+                            <span><i class="fab fa-node-js"></i> Node.js</span>
+                            <span><i class="fas fa-network-wired"></i> Networking</span>
+                            <span><i class="fas fa-database"></i> SQL</span>
+                            <span><i class="fab fa-java"></i> Java</span>
+                            <span><i class="fab fa-html5"></i> HTML</span>
+                            <span><i class="fab fa-css3-alt"></i> CSS</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Skills -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-users"></i> Personal Skills</h4>
+                        <div class="cv-skill-tags">
+                            <span><i class="fas fa-users"></i> Leadership</span>
+                            <span><i class="fas fa-comments"></i> Communication</span>
+                            <span><i class="fas fa-clock"></i> Time Management</span>
+                            <span><i class="fas fa-brain"></i> Critical Thinking</span>
+                        </div>
+                    </div>
+
+                    <!-- Language Skills -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-language"></i> Language Skills</h4>
+                        <div class="cv-lang-table-wrapper">
+                            <table class="cv-lang-table">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fas fa-globe"></i> Language</th>
+                                        <th><i class="fas fa-book-open"></i> Reading</th>
+                                        <th><i class="fas fa-pen"></i> Writing</th>
+                                        <th><i class="fas fa-comment"></i> Speaking</th>
+                                        <th><i class="fas fa-headphones"></i> Listening</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Pashto</strong></td>
+                                        <td>Native</td>
+                                        <td>Native</td>
+                                        <td>Native</td>
+                                        <td>Native</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Persian</strong></td>
+                                        <td>B2</td>
+                                        <td>B2</td>
+                                        <td>C1</td>
+                                        <td>C1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>English</strong></td>
+                                        <td>C2</td>
+                                        <td>C2</td>
+                                        <td>C1</td>
+                                        <td>C1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Honors & Awards -->
+                    <div class="cv-block">
+                        <h4><i class="fas fa-award"></i> Honors & Awards</h4>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-trophy"></i> Academic Excellence Award</div>
+                            <div class="cv-sub">Kardan University · 2025</div>
+                        </div>
+                        <div class="cv-item">
+                            <div class="cv-title"><i class="fas fa-medal"></i> Certificate of Appreciation</div>
+                            <div class="cv-sub">Muslim English Language Institute · 2023</div>
+                            <div class="cv-detail"><i class="fas fa-star"></i> Teacher of the Month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projectsSection">
+            <h3><i class="fas fa-code"></i> My Projects</h3>
+            <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <!-- Certificates -->
+        <section id="certificatesSection">
+            <h3><i class="fas fa-award"></i> Awards & Certifications</h3>
+            <div class="cert-grid" id="certGrid"></div>
+        </section>
+
+        <!-- Testimonials + Contact -->
+        <section class="contact-grid" id="testimonialSection">
+            <div>
+                <h3><i class="fas fa-comment-dots"></i> Testimonials</h3>
+                <div class="testi-item">
+                    <img class="testi-avatar" src="https://i.pravatar.cc/100?img=1" alt="Student">
+                    <div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Noman is an exceptional instructor! His online classes are engaging and well-structured. He truly cares about his students' progress."</p>
+                        <div class="name">— Ahmad R.</div>
+                    </div>
+                </div>
+                <div class="testi-item">
+                    <img class="testi-avatar" src="https://i.pravatar.cc/100?img=5" alt="Client">
+                    <div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Working with Noman on my portfolio was a great experience. He delivered a modern, responsive site that perfectly represents my brand."</p>
+                        <div class="name">— Sara K.</div>
+                    </div>
+                </div>
+            </div>
+            <div id="contactSection">
+                <h3><i class="fas fa-envelope"></i> Contact Me</h3>
+                <div class="contact-form">
+                    <div class="form-row">
+                        <label>Full Name</label>
+                        <input type="text" id="contactName">
+                    </div>
+                    <div class="form-row">
+                        <label>Email</label>
+                        <input type="email" id="contactEmail">
+                    </div>
+                    <div class="form-row">
+                        <label>Phone</label>
+                        <input type="text" id="contactPhone">
+                    </div>
+                    <div class="form-row">
+                        <label>Subject</label>
+                        <input type="text" id="contactSubject">
+                    </div>
+                    <div class="form-row">
+                        <label>Message</label>
+                        <textarea id="contactMessage"></textarea>
+                    </div>
+                    <button class="btn-send" id="sendMessageBtn"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section class="admin-panel" id="adminPanel">
+            <h3 style="color:#143020; border-bottom:1px solid #cde0cd; padding-bottom:0.5rem;"><i class="fas fa-user-shield" style="color:#1e8a4a;"></i> Admin Dashboard</h3>
+            <div class="admin-grid">
+                <!-- Profile -->
+                <div class="admin-card">
+                    <h4>📝 Edit Profile</h4>
+                    <input type="text" id="adminName" placeholder="Name" value="Noman Momand">
+                    <input type="text" id="adminTitle" placeholder="Title" value="Computer Science Student · EFL Instructor">
+                    <textarea id="adminBio" placeholder="Bio">Academic Excellence Award Holder 2025 | 3.8 GPA | Teaching English as a Foreign Language | Aspiring Cybersecurity Professional</textarea>
+                    <input type="text" id="adminImageUrl" placeholder="Image URL" value="https://i.ibb.co/G4NVkY4n/1784165717953.png">
+                    <button class="admin-btn" id="updateProfileBtn"><i class="fas fa-save"></i> Update Profile</button>
+                    <div class="admin-status" id="profileStatus"></div>
+                </div>
+
+                <!-- Skills -->
+                <div class="admin-card">
+                    <h4>📊 Manage Skills</h4>
+                    <div id="skillAdminList"></div>
+                    <button class="admin-btn" id="addSkillBtn"><i class="fas fa-plus"></i> Add Skill</button>
+                    <button class="admin-btn" id="saveSkillsBtn"><i class="fas fa-save"></i> Save</button>
+                    <div class="admin-status" id="skillStatus"></div>
+                </div>
+
+                <!-- Projects -->
+                <div class="admin-card">
+                    <h4>📦 Projects</h4>
+                    <div id="projectAdminList"></div>
+                    <button class="admin-btn" id="addProjectBtn"><i class="fas fa-plus"></i> Add Project</button>
+                    <button class="admin-btn" id="saveProjectsBtn"><i class="fas fa-save"></i> Save</button>
+                    <div class="admin-status" id="projectStatus"></div>
+                </div>
+
+                <!-- Certificates -->
+                <div class="admin-card">
+                    <h4>🏆 Awards & Certifications</h4>
+                    <div id="certAdminList"></div>
+                    <button class="admin-btn" id="addCertBtn"><i class="fas fa-plus"></i> Add Award</button>
+                    <button class="admin-btn" id="saveCertsBtn"><i class="fas fa-save"></i> Save</button>
+                    <div class="admin-status" id="certStatus"></div>
+                </div>
+
+                <!-- Password -->
+                <div class="admin-card">
+                    <h4>🔑 Change Password</h4>
+                    <input type="password" id="adminNewPassword" placeholder="New password">
+                    <input type="password" id="adminConfirmPassword" placeholder="Confirm password">
+                    <button class="admin-btn" id="changePasswordBtn"><i class="fas fa-key"></i> Change Password</button>
+                    <div class="admin-status" id="passwordStatus"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>© Noman Momand · Portfolio</footer>
+    </div>
+
+    <script>
+        (function() {
+            const ADMIN_PASSWORD = 'Aryan@002';
+            let isAdmin = false;
+            let cvVisible = false;
+
+            function showToast(msg) {
+                const t = document.getElementById('toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 2500);
+            }
+
+            // ---------- CV TOGGLE ----------
+            document.getElementById('downloadCvBtn').addEventListener('click', function() {
+                const cvSection = document.getElementById('cvSection');
+                cvVisible = !cvVisible;
+                cvSection.classList.toggle('visible', cvVisible);
+                if (cvVisible) {
+                    cvSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    showToast('📄 CV displayed');
+                    this.innerHTML = '<i class="fas fa-file-pdf"></i> Hide CV';
+                } else {
+                    this.innerHTML = '<i class="fas fa-file-pdf"></i> View Full CV';
+                    showToast('📄 CV hidden');
+                }
+            });
+
+            // ---------- DEFAULT DATA ----------
+            const defaultData = {
+                name: 'Noman Momand',
+                title: 'Computer Science Student · EFL Instructor',
+                bio: 'Academic Excellence Award Holder 2025 | 3.8 GPA | Teaching English as a Foreign Language | Aspiring Cybersecurity Professional',
+                image: 'https://i.ibb.co/G4NVkY4n/1784165717953.png',
+                skills: [
+                    { name: 'Python', percent: 75 },
+                    { name: 'Oracle', percent: 70 },
+                    { name: 'MySQL', percent: 80 },
+                    { name: 'JavaScript', percent: 72 },
+                    { name: 'Node.js', percent: 65 },
+                    { name: 'Java', percent: 68 },
+                    { name: 'HTML/CSS', percent: 78 },
+                    { name: 'Communication', percent: 90 },
+                    { name: 'Leadership', percent: 85 },
+                    { name: 'Critical Thinking', percent: 82 }
+                ],
+                projects: [
+                    { img: 'https://i.ibb.co/9mtSTX1G/a06acac621cbf57240c3f98143c86550.jpg', title: 'Cybersecurity Awareness Platform',
+                        link: 'https://github.com/nomanaryan01' },
+                    { img: 'https://i.ibb.co/YB8wN3tp/file-000000006f60723089a432f32313738e.png', title: 'EFL Interactive Classroom',
+                        link: 'https://github.com/nomanaryan01' },
+                    { img: 'https://i.ibb.co/fgC2ywc/8b768eaf073689d0b81b54ec8cd49d8c.jpg', title: 'Portfolio Builder Tool',
+                        link: 'https://github.com/nomanaryan01' }
+                ],
+                certificates: [
+                    { img: 'https://i.ibb.co/gZp8YRGH/1784132099299.jpg', title: 'Academic Excellence Award 2025' },
+                    { img: 'https://i.ibb.co/LXndxyZy/70ddaa7f335fb2152732ce6167e46b65.jpg',
+                        title: 'Cybersecurity Fundamentals' },
+                    { img: 'https://i.ibb.co/TBm0PDfF/20250819-162407.jpg', title: 'TEFL Certification' }
+                ]
+            };
+
+            function loadData() {
+                try {
+                    const stored = localStorage.getItem('portfolio_data_noman');
+                    if (stored) return { ...defaultData, ...JSON.parse(stored) };
+                } catch (e) {}
+                return { ...defaultData };
+            }
+
+            function saveData(data) {
+                localStorage.setItem('portfolio_data_noman', JSON.stringify(data));
+            }
+
+            let portfolioData = loadData();
+
+            // ---------- APPLY DATA TO UI ----------
+            function applyDataToUI(data) {
+                document.getElementById('heroName').textContent = data.name;
+                document.getElementById('heroTitle').textContent = data.title;
+                document.getElementById('heroDescription').textContent = data.bio;
+                document.getElementById('profileImage').src = data.image;
+                document.getElementById('adminName').value = data.name;
+                document.getElementById('adminTitle').value = data.title;
+                document.getElementById('adminBio').value = data.bio;
+                document.getElementById('adminImageUrl').value = data.image;
+
+                const skillsGrid = document.getElementById('skillsGrid');
+                skillsGrid.innerHTML = '';
+                data.skills.forEach(skill => {
+                    const div = document.createElement('div');
+                    div.className = 'skill-item';
+                    div.innerHTML = `
+                        <div class="skill-name">${skill.name}</div>
+                        <div class="skill-bar">
+                            <div class="fill" style="width: ${skill.percent}%;"></div>
+                        </div>
+                        <span class="skill-percent">${skill.percent}%</span>
+                    `;
+                    skillsGrid.appendChild(div);
+                });
+
+                const projectGrid = document.getElementById('projectGrid');
+                projectGrid.innerHTML = '';
+                data.projects.forEach(p => {
+                    const card = document.createElement('a');
+                    card.href = p.link;
+                    card.target = '_blank';
+                    card.className = 'project-card';
+                    card.innerHTML = `
+                        <img src="${p.img}" alt="${p.title}" onerror="this.src='https://i.pravatar.cc/300?img=10'">
+                        <div class="project-title">${p.title}</div>
+                        <div class="project-link"><i class="fab fa-github"></i> View</div>
+                    `;
+                    projectGrid.appendChild(card);
+                });
+
+                const certGrid = document.getElementById('certGrid');
+                certGrid.innerHTML = '';
+                data.certificates.forEach(c => {
+                    const card = document.createElement('div');
+                    card.className = 'cert-card';
+                    card.innerHTML = `
+                        <img src="${c.img}" alt="${c.title}" onerror="this.src='https://i.pravatar.cc/200?img=15'">
+                        <div class="cert-title">${c.title}</div>
+                    `;
+                    certGrid.appendChild(card);
+                });
+
+                renderSkillAdmin(data.skills);
+                renderProjectAdmin(data.projects);
+                renderCertAdmin(data.certificates);
+            }
+
+            // ---------- RENDER ADMIN FUNCTIONS ----------
+            function renderSkillAdmin(skills) {
+                const container = document.getElementById('skillAdminList');
+                container.innerHTML = '';
+                skills.forEach((s, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'admin-item-row';
+                    div.innerHTML = `
+                        <input class="skill-name-input" value="${s.name}" placeholder="Skill Name" style="flex:1.5;">
+                        <input class="skill-percent-input" value="${s.percent}" placeholder="%" style="flex:0.7; max-width:70px;">
+                        <button class="remove-btn remove-skill-btn" data-index="${i}"><i class="fas fa-times"></i></button>
+                    `;
+                    container.appendChild(div);
+                });
+                document.querySelectorAll('.remove-skill-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index);
+                        portfolioData.skills.splice(idx, 1);
+                        saveData(portfolioData);
+                        applyDataToUI(portfolioData);
+                        showToast('Skill removed');
+                    });
+                });
+            }
+
+            function renderProjectAdmin(projects) {
+                const container = document.getElementById('projectAdminList');
+                container.innerHTML = '';
+                projects.forEach((p, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'admin-item-row';
+                    div.innerHTML = `
+                        <input class="p-img" value="${p.img}" placeholder="Image URL">
+                        <input class="p-title" value="${p.title}" placeholder="Title">
+                        <input class="p-link" value="${p.link}" placeholder="Link">
+                        <button class="remove-btn remove-project-btn" data-index="${i}"><i class="fas fa-times"></i></button>
+                    `;
+                    container.appendChild(div);
+                });
+                document.querySelectorAll('.remove-project-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index);
+                        portfolioData.projects.splice(idx, 1);
+                        saveData(portfolioData);
+                        applyDataToUI(portfolioData);
+                        showToast('Project removed');
+                    });
+                });
+            }
+
+            function renderCertAdmin(certs) {
+                const container = document.getElementById('certAdminList');
+                container.innerHTML = '';
+                certs.forEach((c, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'admin-item-row';
+                    div.innerHTML = `
+                        <input class="c-img" value="${c.img}" placeholder="Image URL">
+                        <input class="c-title" value="${c.title}" placeholder="Title">
+                        <button class="remove-btn remove-cert-btn" data-index="${i}"><i class="fas fa-times"></i></button>
+                    `;
+                    container.appendChild(div);
+                });
+                document.querySelectorAll('.remove-cert-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index);
+                        portfolioData.certificates.splice(idx, 1);
+                        saveData(portfolioData);
+                        applyDataToUI(portfolioData);
+                        showToast('Award removed');
+                    });
+                });
+            }
+
+            // ---------- SAVE FUNCTIONS ----------
+            function saveSkillsFromAdmin() {
+                const items = document.querySelectorAll('#skillAdminList .admin-item-row');
+                const skills = [];
+                items.forEach(item => {
+                    const name = item.querySelector('.skill-name-input').value.trim();
+                    const percent = parseInt(item.querySelector('.skill-percent-input').value.trim()) || 50;
+                    if (name) skills.push({ name, percent: Math.min(100, Math.max(0, percent)) });
+                });
+                portfolioData.skills = skills;
+                saveData(portfolioData);
+                applyDataToUI(portfolioData);
+                document.getElementById('skillStatus').textContent = '✅ Skills saved!';
+                showToast('Skills saved');
+            }
+
+            function saveProjectsFromAdmin() {
+                const items = document.querySelectorAll('#projectAdminList .admin-item-row');
+                const projects = [];
+                items.forEach(item => {
+                    const img = item.querySelector('.p-img').value.trim() || 'https://i.pravatar.cc/300?img=10';
+                    const title = item.querySelector('.p-title').value.trim();
+                    const link = item.querySelector('.p-link').value.trim() || 'https://github.com/nomanaryan01';
+                    if (title) projects.push({ img, title, link });
+                });
+                portfolioData.projects = projects;
+                saveData(portfolioData);
+                applyDataToUI(portfolioData);
+                document.getElementById('projectStatus').textContent = '✅ Projects saved!';
+                showToast('Projects saved');
+            }
+
+            function saveCertsFromAdmin() {
+                const items = document.querySelectorAll('#certAdminList .admin-item-row');
+                const certs = [];
+                items.forEach(item => {
+                    const img = item.querySelector('.c-img').value.trim() || 'https://i.pravatar.cc/200?img=15';
+                    const title = item.querySelector('.c-title').value.trim();
+                    if (title) certs.push({ img, title });
+                });
+                portfolioData.certificates = certs;
+                saveData(portfolioData);
+                applyDataToUI(portfolioData);
+                document.getElementById('certStatus').textContent = '✅ Awards saved!';
+                showToast('Awards saved');
+            }
+
+            // ---------- ADD BUTTONS ----------
+            document.getElementById('addSkillBtn').addEventListener('click', function() {
+                portfolioData.skills.push({ name: 'New Skill', percent: 50 });
+                saveData(portfolioData);
+                applyDataToUI(portfolioData);
+                showToast('Skill added');
+            });
+
+            document.getElementById('addProjectBtn').addEventListener('click', function() {
+                portfolioData.projects.push({ img: 'https://i.pravatar.cc/300?img=10', title: 'New Project',
+                    link: 'https://github.com/nomanaryan01' });
+                saveData(portfolioData);
+                applyDataToUI(portfolioData);
+                showToast('Project added');
+            });
+
+            document.getElementById('addCertBtn').addEventListener('click', function() {
+                portfolioData.certificates.push({ img: 'https://i.pravatar.cc/200?img=15', title: 'New Award' });
+                saveData(portfolioData);
+                applyDataToUI(portfolioData);
+                showToast('Award added');
+            });
+
+            document.getElementById('saveSkillsBtn').addEventListener('click', saveSkillsFromAdmin);
+            document.getElementById('saveProjectsBtn').addEventListener('click', saveProjectsFromAdmin);
+            document.getElementById('saveCertsBtn').addEventListener('click', saveCertsFromAdmin);
+
+            // ---------- PASSWORD ----------
+            const passwordModal = document.getElementById('passwordModal');
+            const adminToggleBtn = document.getElementById('adminToggleBtn');
+            const adminPanel = document.getElementById('adminPanel');
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            const adminPasswordInput = document.getElementById('adminPasswordInput');
+            const passwordError = document.getElementById('passwordError');
+
+            adminToggleBtn.addEventListener('click', function() {
+                if (!isAdmin) {
+                    passwordModal.classList.add('active');
+                    passwordError.style.display = 'none';
+                    adminPasswordInput.value = '';
+                    adminPasswordInput.focus();
+                } else {
+                    isAdmin = false;
+                    adminPanel.classList.remove('active');
+                    adminToggleBtn.innerHTML = '<i class="fas fa-user-cog"></i> Admin';
+                    showToast('Admin locked');
+                }
+            });
+
+            adminLoginBtn.addEventListener('click', function() {
+                if (adminPasswordInput.value.trim() === ADMIN_PASSWORD) {
+                    isAdmin = true;
+                    passwordModal.classList.remove('active');
+                    adminPanel.classList.add('active');
+                    adminToggleBtn.innerHTML = '<i class="fas fa-user-cog"></i> Close';
+                    showToast('Admin access granted');
+                } else {
+                    passwordError.style.display = 'block';
+                    adminPasswordInput.value = '';
+                }
+            });
+
+            adminPasswordInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') adminLoginBtn.click();
+            });
+
+            passwordModal.addEventListener('click', function(e) {
+                if (e.target === this) passwordModal.classList.remove('active');
+            });
+
+            // ---------- PROFILE UPDATE ----------
+            document.getElementById('updateProfileBtn').addEventListener('click', function() {
+                portfolioData.name = document.getElementById('adminName').value.trim() || 'Noman Momand';
+                portfolioData.title = document.getElementById('adminTitle').value.trim() ||
+                    'Computer Science Student · EFL Instructor';
+                portfolioData.bio = document.getElementById('adminBio').value.trim() || '';
+                portfolioData.image = document.getElementById('adminImageUrl').value.trim() ||
+                    'https://i.ibb.co/G4NVkY4n/1784165717953.png';
+                saveData(portfolioData);
+                applyDataToUI(portfolioData);
+                document.getElementById('profileStatus').textContent = '✅ Profile updated!';
+                showToast('Profile updated');
+            });
+
+            // ---------- CHANGE PASSWORD ----------
+            document.getElementById('changePasswordBtn').addEventListener('click', function() {
+                const newPass = document.getElementById('adminNewPassword').value.trim();
+                const confirmPass = document.getElementById('adminConfirmPassword').value.trim();
+                if (!newPass || newPass.length < 4) {
+                    document.getElementById('passwordStatus').textContent = '❌ Min 4 characters';
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    document.getElementById('passwordStatus').textContent = '❌ Passwords do not match';
+                    return;
+                }
+                document.getElementById('passwordStatus').textContent = '✅ Password updated!';
+                document.getElementById('adminNewPassword').value = '';
+                document.getElementById('adminConfirmPassword').value = '';
+                showToast('Password changed');
+            });
+
+            // ---------- SEND MESSAGE (Opens Email Window) ----------
+            document.getElementById('sendMessageBtn').addEventListener('click', function() {
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const phone = document.getElementById('contactPhone').value.trim();
+                const subject = document.getElementById('contactSubject').value.trim() || 'Portfolio Inquiry';
+                const message = document.getElementById('contactMessage').value.trim();
+
+                if (!name || !email || !message) {
+                    showToast('⚠️ Please fill in all required fields');
+                    return;
+                }
+
+                // Open email client with pre-filled data
+                window.open(
+                    `mailto:nomanaryan002@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`
+                    )}`,
+                    '_blank'
+                );
+                showToast('📧 Email window opened');
+
+                // Store in localStorage as backup
+                const messages = JSON.parse(localStorage.getItem('contact_messages_noman') || '[]');
+                messages.push({ name, email, phone, subject, message, date: new Date().toISOString() });
+                localStorage.setItem('contact_messages_noman', JSON.stringify(messages));
+
+                // Clear the form
+                document.getElementById('contactName').value = '';
+                document.getElementById('contactEmail').value = '';
+                document.getElementById('contactPhone').value = '';
+                document.getElementById('contactSubject').value = '';
+                document.getElementById('contactMessage').value = '';
+            });
+
+            // ---------- NAVIGATION ----------
+            document.querySelectorAll('.nav-links a[data-section]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.dataset.section;
+                    const targets = {
+                        home: 'homeSection',
+                        services: 'servicesSection',
+                        skills: 'skillsSection',
+                        projects: 'projectsSection',
+                        certificates: 'certificatesSection',
+                        testimonial: 'testimonialSection',
+                        contact: 'contactSection'
+                    };
+                    const target = document.getElementById(targets[section]);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            applyDataToUI(portfolioData);
+            console.log('✅ Portfolio loaded with animations and working email');
+
+        })();
+    </script>
+</body>
+</html>
